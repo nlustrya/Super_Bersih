@@ -1,0 +1,2527 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUPER BERSIH - Sistem Penjadwalan Laundry</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Inter', sans-serif; }
+.page-content { display: none; }
+.page-content.active { display: block; }
+#top-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    background: #455d82;
+    padding: 8px 16px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+#top-nav .nav-label {
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    margin-right: 8px;
+    white-space: nowrap;
+}
+.nav-btn {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+}
+.nav-btn:hover {
+    background: rgba(255,255,255,0.25);
+}
+.nav-btn.active {
+    background: white;
+    color: #455d82;
+    font-weight: 600;
+}
+.page-wrapper {
+    padding-top: 52px;
+}
+</style>
+</head>
+<body>
+<div id="top-nav">
+    <span class="nav-label">📋 SUPER BERSIH</span>
+    <button onclick="showPage(0)" id="nav-btn-0" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all">Dashboard Admin</button>
+<button onclick="showPage(1)" id="nav-btn-1" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all">Workflow Dashboard</button>
+<button onclick="showPage(2)" id="nav-btn-2" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all">Dashboard Minimalist</button>
+<button onclick="showPage(3)" id="nav-btn-3" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all">Dashboard Analytical</button>
+<button onclick="showPage(4)" id="nav-btn-4" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all">Kelola Pesanan</button>
+<button onclick="showPage(5)" id="nav-btn-5" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all">Pengaturan</button>
+<button onclick="showPage(6)" id="nav-btn-6" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all">Manajemen</button>
+</div>
+<div class="page-wrapper">
+<div id="page-0" class="page-content hidden">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .order-card-shadow {
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-tertiary": "#ffffff", "inverse-primary": "#afc8f2", "surface-bright": "#faf9fc", "primary-fixed": "#d5e3ff", "on-tertiary-fixed": "#301400", "surface-variant": "#e3e2e5", "primary-fixed-dim": "#afc8f2", "surface-container-high": "#e9e7eb", "on-primary": "#ffffff", "on-error": "#ffffff", "on-secondary-fixed": "#131c2a", "surface-container-highest": "#e3e2e5", "on-tertiary-container": "#b68059", outline: "#74777f", primary: "#001026", "on-error-container": "#93000a", "primary-container": "#072547", "on-primary-fixed": "#001c3b", "on-secondary-fixed-variant": "#3e4756", "tertiary-container": "#3d1c00", "on-surface": "#1a1c1e", "tertiary-fixed-dim": "#f7ba8e", "on-secondary": "#ffffff", "surface-dim": "#dbd9dd", "on-tertiary-fixed-variant": "#673d1b", "secondary-fixed": "#dae3f6", "on-background": "#1a1c1e", surface: "#faf9fc", "inverse-on-surface": "#f2f0f4", "tertiary-fixed": "#ffdcc5", "on-secondary-container": "#5a6373", background: "#faf9fc", "on-primary-fixed-variant": "#2f476b", error: "#ba1a1a", "surface-container-low": "#f4f3f6", "surface-tint": "#475f84", "secondary-container": "#d7e0f3", secondary: "#565f6f", "on-surface-variant": "#43474e", "secondary-fixed-dim": "#bec7d9", "outline-variant": "#c4c6cf", "inverse-surface": "#2f3033", "error-container": "#ffdad6", "on-primary-container": "#758db5", "surface-container-lowest": "#ffffff", tertiary: "#1e0a00", "surface-container": "#efedf1"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {lg: "24px", base: "8px", sm: "8px", xl: "40px", md: "16px", xs: "4px", "container-max": "1280px", gutter: "20px"}, fontFamily: {"headline-lg": ["Inter"], "label-sm": ["Inter"], "body-md": ["Inter"], "title-md": ["Inter"], "headline-lg-mobile": ["Inter"], "display-lg": ["Inter"], "body-lg": ["Inter"], headline: ["Inter"], display: ["Inter"], body: ["Inter"], label: ["Inter"]}, fontSize: {"headline-lg": ["32px", {lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600"}], "label-sm": ["12px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500"}], "body-md": ["14px", {lineHeight: "20px", fontWeight: "400"}], "title-md": ["20px", {lineHeight: "28px", fontWeight: "600"}], "headline-lg-mobile": ["24px", {lineHeight: "32px", fontWeight: "600"}], "display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700"}], "body-lg": ["16px", {lineHeight: "24px", fontWeight: "400"}]}}}};</script>
+
+<!-- SideNavBar Shell -->
+<aside class="h-full w-64 fixed left-0 top-0 flex flex-col p-md bg-surface border-r border-outline-variant z-50">
+<div class="mb-xl px-sm">
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary">SUPER BERSIH</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Professional Partner</p>
+</div>
+<nav class="flex-1 space-y-base">
+<!-- Dashboard Tab -->
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<!-- Kelola Pesanan Tab -->
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-sm text-label-sm">Kelola Pesanan</span>
+</a>
+<!-- Daftar Harga Tab (Active) -->
+<a class="flex items-center gap-md p-md bg-primary-container text-on-primary-container font-bold rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-sm text-label-sm">Daftar Harga</span>
+</a>
+<!-- Pengaturan Tab -->
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-sm text-label-sm">Pengaturan</span>
+</a>
+</nav>
+<div class="mt-auto p-md bg-surface-container-low rounded-xl flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed font-bold">AS</div>
+<div class="overflow-hidden">
+<p class="font-label-sm text-label-sm font-bold truncate">Admin SUPER BERSIH</p>
+<p class="text-[10px] text-on-surface-variant">Administrator</p>
+</div>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 left-64 h-16 flex justify-between items-center px-lg bg-surface border-b border-outline-variant shadow-sm z-40">
+<div class="flex items-center gap-md bg-surface-container-low px-md py-xs rounded-full border border-outline-variant w-96">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-full placeholder:text-on-surface-variant" placeholder="Cari layanan atau harga..." type="text"/>
+</div>
+<div class="flex items-center gap-lg">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="help_outline">help_outline</button>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<button class="flex items-center gap-sm px-md py-xs bg-primary text-on-primary rounded-lg font-label-sm text-label-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                Tambah Layanan
+            </button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 min-h-screen">
+<div class="p-lg max-w-container-max mx-auto">
+<!-- Hero Header -->
+<div class="mb-xl flex justify-between items-end">
+<div>
+<nav class="flex items-center gap-xs text-on-surface-variant font-label-sm text-label-sm mb-xs">
+<span>Manajemen</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-primary font-bold">Daftar Harga</span>
+</nav>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Daftar Harga Layanan</h2>
+<p class="text-on-surface-variant font-body-md mt-xs">Kelola tarif layanan cuci kiloan, satuan, dan paket express Anda.</p>
+</div>
+<div class="flex gap-md">
+<button class="flex items-center gap-sm px-md py-base border border-outline-variant bg-surface text-on-surface rounded-lg font-label-sm text-label-sm hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+                        Ekspor PDF
+                    </button>
+</div>
+</div>
+<!-- Categories Tabs -->
+<div class="flex gap-md mb-lg p-xs bg-surface-container-high rounded-xl w-fit">
+<button class="px-xl py-md rounded-lg font-label-sm text-label-sm transition-all duration-200 bg-surface shadow-sm text-primary font-bold" id="tab-kiloan" onclick="switchTab('kiloan')">Kiloan</button>
+<button class="px-xl py-md rounded-lg font-label-sm text-label-sm transition-all duration-200 text-on-surface-variant hover:text-on-surface" id="tab-satuan" onclick="switchTab('satuan')">Satuan</button>
+<button class="px-xl py-md rounded-lg font-label-sm text-label-sm transition-all duration-200 text-on-surface-variant hover:text-on-surface" id="tab-karpet" onclick="switchTab('karpet')">Karpet</button>
+</div>
+<!-- Bento Pricing Grid -->
+<div class="grid grid-cols-12 gap-lg" id="price-grid-container">
+<!-- Pricing Card: Paket Reguler -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+<div>
+<span class="px-sm py-xs bg-secondary-container text-on-secondary-container rounded-full text-[10px] font-bold uppercase tracking-wider">Paling Laris</span>
+<h3 class="font-title-md text-title-md mt-sm">Paket Reguler</h3>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="schedule" data-weight="fill">schedule</span>
+</div>
+<div class="p-lg">
+<p class="text-on-surface-variant font-body-md mb-lg">Layanan cuci lipat standard dengan waktu pengerjaan 2-3 hari kerja.</p>
+<div class="space-y-md">
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Cuci Lipat (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 7.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Cuci Setrika (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 10.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Setrika Saja (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 6.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+</div>
+</div>
+<div class="px-lg py-md bg-surface-container-low border-t border-outline-variant flex justify-end">
+<button class="text-primary font-label-sm text-label-sm font-bold flex items-center gap-xs hover:underline">
+                            Lihat Detail <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Pricing Card: Paket Express -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border-l-4 border-l-primary">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center bg-primary-fixed/20">
+<div>
+<span class="px-sm py-xs bg-primary-container text-on-primary-container rounded-full text-[10px] font-bold uppercase tracking-wider">Premium</span>
+<h3 class="font-title-md text-title-md mt-sm">Paket Express</h3>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="bolt" data-weight="fill">bolt</span>
+</div>
+<div class="p-lg">
+<p class="text-on-surface-variant font-body-md mb-lg">Waktu pengerjaan super cepat, selesai dalam 6-12 jam (Sameday).</p>
+<div class="space-y-md">
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Cuci Lipat (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 12.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Cuci Setrika (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 18.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Setrika Saja (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 10.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+</div>
+</div>
+<div class="px-lg py-md bg-surface-container-low border-t border-outline-variant flex justify-end">
+<button class="text-primary font-label-sm text-label-sm font-bold flex items-center gap-xs hover:underline">
+                            Lihat Detail <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Bento Visual Insight Card -->
+<div class="col-span-12 lg:col-span-4 bg-inverse-surface text-inverse-on-surface rounded-xl p-lg flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-48 h-48 bg-primary/20 rounded-full blur-3xl -mr-24 -mt-24 transition-transform duration-500 group-hover:scale-110"></div>
+<div>
+<div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-lg">
+<span class="material-symbols-outlined text-on-primary" data-icon="trending_up">trending_up</span>
+</div>
+<h3 class="font-title-md text-title-md mb-sm">Insight Harga</h3>
+<p class="text-surface-variant font-body-md">Harga rata-rata kompetitor di area Anda untuk layanan Cuci Setrika adalah <strong>Rp 9.500/kg</strong>.</p>
+</div>
+<div class="mt-xl">
+<div class="p-md bg-white/10 backdrop-blur-md rounded-lg border border-white/10">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-label-sm text-label-sm">Penyesuaian Pasar</span>
+<span class="text-secondary-fixed font-bold">+5%</span>
+</div>
+<div class="w-full bg-white/20 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[85%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Simple Table List Layout for other services -->
+<div class="col-span-12 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden mt-lg shadow-sm">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-title-md text-title-md">Detail Item Satuan</h3>
+<div class="flex gap-md items-center">
+<button class="p-xs hover:bg-surface-container-high rounded-full transition-colors"><span class="material-symbols-outlined text-on-surface-variant" data-icon="filter_list">filter_list</span></button>
+<button class="p-xs hover:bg-surface-container-high rounded-full transition-colors"><span class="material-symbols-outlined text-on-surface-variant" data-icon="sort">sort</span></button>
+</div>
+</div>
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-bright border-b border-outline-variant">
+<tr>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Nama Item</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Kategori</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Harga Reguler</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Harga Express</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-center">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md font-body-md">Kemeja / Blouse</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">Atasan</td>
+<td class="px-lg py-md font-bold text-right">Rp 15.000</td>
+<td class="px-lg py-md font-bold text-right text-primary">Rp 25.000</td>
+<td class="px-lg py-md text-center">
+<button class="p-xs hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-xs hover:text-error transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md font-body-md">Jas / Blazer</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">Outerwear</td>
+<td class="px-lg py-md font-bold text-right">Rp 45.000</td>
+<td class="px-lg py-md font-bold text-right text-primary">Rp 65.000</td>
+<td class="px-lg py-md text-center">
+<button class="p-xs hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-xs hover:text-error transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md font-body-md">Bedcover (King Size)</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">Bedding</td>
+<td class="px-lg py-md font-bold text-right">Rp 55.000</td>
+<td class="px-lg py-md font-bold text-right text-primary">Rp 80.000</td>
+<td class="px-lg py-md text-center">
+<button class="p-xs hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-xs hover:text-error transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-lg bg-surface-bright flex justify-center">
+<button class="flex items-center gap-sm font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors">
+                            Lihat Semua 42 Item Satuan <span class="material-symbols-outlined" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Empty State / Footer Banner -->
+<div class="mt-xl p-xl bg-primary-fixed/10 border-2 border-dashed border-primary/20 rounded-2xl flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm mb-md">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="history">history</span>
+</div>
+<h4 class="font-title-md text-title-md">Riwayat Perubahan Harga</h4>
+<p class="text-on-surface-variant font-body-md max-w-md mx-auto mt-xs">Terakhir diupdate oleh <strong>Andi (Owner)</strong> pada 24 Okt 2023. Semua perubahan harga akan otomatis terupdate di sistem kasir dan aplikasi pelanggan.</p>
+<button class="mt-lg text-primary font-bold underline font-label-sm text-label-sm">Buka Log Aktivitas</button>
+</div>
+</div>
+</main>
+<!-- Floating Action Button Contextual (Hidden on Settings, but shown here as a main hub) -->
+<div class="fixed bottom-lg right-lg group">
+<div class="absolute bottom-full right-0 mb-md flex flex-col items-end gap-sm opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-300 translate-y-4 group-hover:translate-y-0">
+<button class="flex items-center gap-sm px-md py-sm bg-surface shadow-xl border border-outline-variant rounded-lg text-on-surface font-label-sm text-label-sm whitespace-nowrap hover:bg-surface-container-high transition-colors">
+                Update Harga Masal
+                <span class="material-symbols-outlined" data-icon="upload_file">upload_file</span>
+</button>
+<button class="flex items-center gap-sm px-md py-sm bg-surface shadow-xl border border-outline-variant rounded-lg text-on-surface font-label-sm text-label-sm whitespace-nowrap hover:bg-surface-container-high transition-colors">
+                Kategori Baru
+                <span class="material-symbols-outlined" data-icon="category">category</span>
+</button>
+</div>
+<button class="w-14 h-14 bg-primary text-on-primary rounded-2xl shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</button>
+</div>
+<script>
+        function switchTab(tab) {
+            const tabs = ['kiloan', 'satuan', 'karpet'];
+            tabs.forEach(t => {
+                const el = document.getElementById('tab-' + t);
+                if (t === tab) {
+                    el.classList.add('bg-surface', 'shadow-sm', 'text-primary', 'font-bold');
+                    el.classList.remove('text-on-surface-variant');
+                } else {
+                    el.classList.remove('bg-surface', 'shadow-sm', 'text-primary', 'font-bold');
+                    el.classList.add('text-on-surface-variant');
+                }
+            });
+            
+            // Micro-interaction: visual feedback for switching
+            const grid = document.getElementById('price-grid-container');
+            grid.style.opacity = '0';
+            grid.style.transform = 'translateY(10px)';
+            
+            setTimeout(() => {
+                grid.style.opacity = '1';
+                grid.style.transform = 'translateY(0px)';
+                grid.style.transition = 'all 0.4s ease';
+            }, 100);
+        }
+    </script>
+
+</div>
+<div id="page-1" class="page-content hidden">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .order-card-shadow {
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.05);
+        }
+        .workflow-column {
+            min-height: calc(100vh - 250px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#afc8f2",
+                        "surface-bright": "#faf9fc",
+                        "primary-fixed": "#d5e3ff",
+                        "on-tertiary-fixed": "#301400",
+                        "surface-variant": "#e3e2e5",
+                        "primary-fixed-dim": "#afc8f2",
+                        "surface-container-high": "#e9e7eb",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#131c2a",
+                        "surface-container-highest": "#e3e2e5",
+                        "on-tertiary-container": "#b68059",
+                        outline: "#74777f",
+                        primary: "#001026",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#072547",
+                        "on-primary-fixed": "#001c3b",
+                        "on-secondary-fixed-variant": "#3e4756",
+                        "tertiary-container": "#3d1c00",
+                        "on-surface": "#1a1c1e",
+                        "tertiary-fixed-dim": "#f7ba8e",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#dbd9dd",
+                        "on-tertiary-fixed-variant": "#673d1b",
+                        "secondary-fixed": "#dae3f6",
+                        "on-background": "#1a1c1e",
+                        surface: "#faf9fc",
+                        "inverse-on-surface": "#f2f0f4",
+                        "tertiary-fixed": "#ffdcc5",
+                        "on-secondary-container": "#5a6373",
+                        background: "#faf9fc",
+                        "on-primary-fixed-variant": "#2f476b",
+                        error: "#ba1a1a",
+                        "surface-container-low": "#f4f3f6",
+                        "surface-tint": "#475f84",
+                        "secondary-container": "#d7e0f3",
+                        secondary: "#565f6f",
+                        "on-surface-variant": "#43474e",
+                        "secondary-fixed-dim": "#bec7d9",
+                        "outline-variant": "#c4c6cf",
+                        "inverse-surface": "#2f3033",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#758db5",
+                        "surface-container-lowest": "#ffffff",
+                        tertiary: "#1e0a00",
+                        "surface-container": "#efedf1"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        lg: "24px",
+                        base: "8px",
+                        sm: "8px",
+                        xl: "40px",
+                        md: "16px",
+                        xs: "4px",
+                        "container-max": "1280px",
+                        gutter: "20px"
+                    },
+                    fontFamily: {
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "title-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        headline: ["Inter"],
+                        display: ["Inter"],
+                        body: ["Inter"],
+                        label: ["Inter"]
+                    },
+                    fontSize: {
+                        "headline-lg": ["32px", {lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600"}],
+                        "label-sm": ["12px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500"}],
+                        "body-md": ["14px", {lineHeight: "20px", fontWeight: "400"}],
+                        "title-md": ["20px", {lineHeight: "28px", fontWeight: "600"}],
+                        "headline-lg-mobile": ["24px", {lineHeight: "32px", fontWeight: "600"}],
+                        "display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700"}],
+                        "body-lg": ["16px", {lineHeight: "24px", fontWeight: "400"}]
+                    }
+                }
+            }
+        };
+    </script>
+
+<!-- SideNavBar Shell -->
+<aside class="h-full w-64 fixed left-0 top-0 flex flex-col p-md bg-surface border-r border-outline-variant z-50">
+<div class="mb-xl px-sm">
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary">SUPER BERSIH</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Professional Partner</p>
+</div>
+<nav class="flex-1 space-y-base">
+<!-- Dashboard Tab -->
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<!-- Kelola Pesanan Tab -->
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-sm text-label-sm">Kelola Pesanan</span>
+</a>
+<!-- Daftar Harga Tab (Active) -->
+<a class="flex items-center gap-md p-md bg-primary-container text-on-primary-container font-bold rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-sm text-label-sm">Daftar Harga</span>
+</a>
+<!-- Pengaturan Tab -->
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-sm text-label-sm">Pengaturan</span>
+</a>
+</nav>
+<div class="mt-auto p-md bg-surface-container-low rounded-xl flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed font-bold">AS</div>
+<div class="overflow-hidden">
+<p class="font-label-sm text-label-sm font-bold truncate">Admin SUPER BERSIH</p>
+<p class="text-[10px] text-on-surface-variant">Administrator</p>
+</div>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 left-64 h-16 flex justify-between items-center px-lg bg-surface border-b border-outline-variant shadow-sm z-40">
+<div class="flex items-center gap-md bg-surface-container-low px-md py-xs rounded-full border border-outline-variant w-96">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-full placeholder:text-on-surface-variant" placeholder="Cari layanan atau harga..." type="text"/>
+</div>
+<div class="flex items-center gap-lg">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="help_outline">help_outline</button>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<button class="flex items-center gap-sm px-md py-xs bg-primary text-on-primary rounded-lg font-label-sm text-label-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                Tambah Layanan
+            </button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 min-h-screen">
+<div class="p-lg max-w-container-max mx-auto">
+<!-- Hero Header -->
+<div class="mb-xl flex justify-between items-end">
+<div>
+<nav class="flex items-center gap-xs text-on-surface-variant font-label-sm text-label-sm mb-xs">
+<span>Manajemen</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-primary font-bold">Daftar Harga</span>
+</nav>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Daftar Harga Layanan</h2>
+<p class="text-on-surface-variant font-body-md mt-xs">Kelola tarif layanan cuci kiloan, satuan, dan paket express Anda.</p>
+</div>
+<div class="flex gap-md">
+<button class="flex items-center gap-sm px-md py-base border border-outline-variant bg-surface text-on-surface rounded-lg font-label-sm text-label-sm hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+                        Ekspor PDF
+                    </button>
+</div>
+</div>
+<!-- Categories Tabs -->
+<div class="flex gap-md mb-lg p-xs bg-surface-container-high rounded-xl w-fit">
+<button class="px-xl py-md rounded-lg font-label-sm text-label-sm transition-all duration-200 bg-surface shadow-sm text-primary font-bold" id="tab-kiloan" onclick="switchTab('kiloan')">Kiloan</button>
+<button class="px-xl py-md rounded-lg font-label-sm text-label-sm transition-all duration-200 text-on-surface-variant hover:text-on-surface" id="tab-satuan" onclick="switchTab('satuan')">Satuan</button>
+<button class="px-xl py-md rounded-lg font-label-sm text-label-sm transition-all duration-200 text-on-surface-variant hover:text-on-surface" id="tab-karpet" onclick="switchTab('karpet')">Karpet</button>
+</div>
+<!-- Bento Pricing Grid -->
+<div class="grid grid-cols-12 gap-lg" id="price-grid-container">
+<!-- Pricing Card: Paket Reguler -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+<div>
+<span class="px-sm py-xs bg-secondary-container text-on-secondary-container rounded-full text-[10px] font-bold uppercase tracking-wider">Paling Laris</span>
+<h3 class="font-title-md text-title-md mt-sm">Paket Reguler</h3>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="schedule" data-weight="fill">schedule</span>
+</div>
+<div class="p-lg">
+<p class="text-on-surface-variant font-body-md mb-lg">Layanan cuci lipat standard dengan waktu pengerjaan 2-3 hari kerja.</p>
+<div class="space-y-md">
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Cuci Lipat (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 7.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Cuci Setrika (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 10.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Setrika Saja (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 6.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+</div>
+</div>
+<div class="px-lg py-md bg-surface-container-low border-t border-outline-variant flex justify-end">
+<button class="text-primary font-label-sm text-label-sm font-bold flex items-center gap-xs hover:underline">
+                            Lihat Detail <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Pricing Card: Paket Express -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border-l-4 border-l-primary">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center bg-primary-fixed/20">
+<div>
+<span class="px-sm py-xs bg-primary-container text-on-primary-container rounded-full text-[10px] font-bold uppercase tracking-wider">Premium</span>
+<h3 class="font-title-md text-title-md mt-sm">Paket Express</h3>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="bolt" data-weight="fill">bolt</span>
+</div>
+<div class="p-lg">
+<p class="text-on-surface-variant font-body-md mb-lg">Waktu pengerjaan super cepat, selesai dalam 6-12 jam (Sameday).</p>
+<div class="space-y-md">
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Cuci Lipat (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 12.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Cuci Setrika (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 18.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Setrika Saja (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 10.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+</div>
+</div>
+<div class="px-lg py-md bg-surface-container-low border-t border-outline-variant flex justify-end">
+<button class="text-primary font-label-sm text-label-sm font-bold flex items-center gap-xs hover:underline">
+                            Lihat Detail <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Bento Visual Insight Card -->
+<div class="col-span-12 lg:col-span-4 bg-inverse-surface text-inverse-on-surface rounded-xl p-lg flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-48 h-48 bg-primary/20 rounded-full blur-3xl -mr-24 -mt-24 transition-transform duration-500 group-hover:scale-110"></div>
+<div>
+<div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-lg">
+<span class="material-symbols-outlined text-on-primary" data-icon="trending_up">trending_up</span>
+</div>
+<h3 class="font-title-md text-title-md mb-sm">Insight Harga</h3>
+<p class="text-surface-variant font-body-md">Harga rata-rata kompetitor di area Anda untuk layanan Cuci Setrika adalah <strong>Rp 9.500/kg</strong>.</p>
+</div>
+<div class="mt-xl">
+<div class="p-md bg-white/10 backdrop-blur-md rounded-lg border border-white/10">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-label-sm text-label-sm">Penyesuaian Pasar</span>
+<span class="text-secondary-fixed font-bold">+5%</span>
+</div>
+<div class="w-full bg-white/20 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[85%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Simple Table List Layout for other services -->
+<div class="col-span-12 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden mt-lg shadow-sm">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-title-md text-title-md">Detail Item Satuan</h3>
+<div class="flex gap-md items-center">
+<button class="p-xs hover:bg-surface-container-high rounded-full transition-colors"><span class="material-symbols-outlined text-on-surface-variant" data-icon="filter_list">filter_list</span></button>
+<button class="p-xs hover:bg-surface-container-high rounded-full transition-colors"><span class="material-symbols-outlined text-on-surface-variant" data-icon="sort">sort</span></button>
+</div>
+</div>
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-bright border-b border-outline-variant">
+<tr>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Nama Item</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Kategori</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Harga Reguler</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Harga Express</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-center">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md font-body-md">Kemeja / Blouse</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">Atasan</td>
+<td class="px-lg py-md font-bold text-right">Rp 15.000</td>
+<td class="px-lg py-md font-bold text-right text-primary">Rp 25.000</td>
+<td class="px-lg py-md text-center">
+<button class="p-xs hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-xs hover:text-error transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md font-body-md">Jas / Blazer</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">Outerwear</td>
+<td class="px-lg py-md font-bold text-right">Rp 45.000</td>
+<td class="px-lg py-md font-bold text-right text-primary">Rp 65.000</td>
+<td class="px-lg py-md text-center">
+<button class="p-xs hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-xs hover:text-error transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md font-body-md">Bedcover (King Size)</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">Bedding</td>
+<td class="px-lg py-md font-bold text-right">Rp 55.000</td>
+<td class="px-lg py-md font-bold text-right text-primary">Rp 80.000</td>
+<td class="px-lg py-md text-center">
+<button class="p-xs hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-xs hover:text-error transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-lg bg-surface-bright flex justify-center">
+<button class="flex items-center gap-sm font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors">
+                            Lihat Semua 42 Item Satuan <span class="material-symbols-outlined" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Empty State / Footer Banner -->
+<div class="mt-xl p-xl bg-primary-fixed/10 border-2 border-dashed border-primary/20 rounded-2xl flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm mb-md">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="history">history</span>
+</div>
+<h4 class="font-title-md text-title-md">Riwayat Perubahan Harga</h4>
+<p class="text-on-surface-variant font-body-md max-w-md mx-auto mt-xs">Terakhir diupdate oleh <strong>Andi (Owner)</strong> pada 24 Okt 2023. Semua perubahan harga akan otomatis terupdate di sistem kasir dan aplikasi pelanggan.</p>
+<button class="mt-lg text-primary font-bold underline font-label-sm text-label-sm">Buka Log Aktivitas</button>
+</div>
+</div>
+</main>
+<!-- Floating Action Button Contextual (Hidden on Settings, but shown here as a main hub) -->
+<div class="fixed bottom-lg right-lg group">
+<div class="absolute bottom-full right-0 mb-md flex flex-col items-end gap-sm opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-300 translate-y-4 group-hover:translate-y-0">
+<button class="flex items-center gap-sm px-md py-sm bg-surface shadow-xl border border-outline-variant rounded-lg text-on-surface font-label-sm text-label-sm whitespace-nowrap hover:bg-surface-container-high transition-colors">
+                Update Harga Masal
+                <span class="material-symbols-outlined" data-icon="upload_file">upload_file</span>
+</button>
+<button class="flex items-center gap-sm px-md py-sm bg-surface shadow-xl border border-outline-variant rounded-lg text-on-surface font-label-sm text-label-sm whitespace-nowrap hover:bg-surface-container-high transition-colors">
+                Kategori Baru
+                <span class="material-symbols-outlined" data-icon="category">category</span>
+</button>
+</div>
+<button class="w-14 h-14 bg-primary text-on-primary rounded-2xl shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</button>
+</div>
+<script>
+        function switchTab(tab) {
+            const tabs = ['kiloan', 'satuan', 'karpet'];
+            tabs.forEach(t => {
+                const el = document.getElementById('tab-' + t);
+                if (t === tab) {
+                    el.classList.add('bg-surface', 'shadow-sm', 'text-primary', 'font-bold');
+                    el.classList.remove('text-on-surface-variant');
+                } else {
+                    el.classList.remove('bg-surface', 'shadow-sm', 'text-primary', 'font-bold');
+                    el.classList.add('text-on-surface-variant');
+                }
+            });
+            
+            // Micro-interaction: visual feedback for switching
+            const grid = document.getElementById('price-grid-container');
+            grid.style.opacity = '0';
+            grid.style.transform = 'translateY(10px)';
+            
+            setTimeout(() => {
+                grid.style.opacity = '1';
+                grid.style.transform = 'translateY(0px)';
+                grid.style.transition = 'all 0.4s ease';
+            }, 100);
+        }
+    </script>
+
+</div>
+<div id="page-2" class="page-content hidden">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            letter-spacing: -0.01em;
+        }
+    </style>
+<style>
+        @keyframes shimmer {
+            0% { opacity: 1; }
+            50% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3B82F6", // Brighter, more vibrant blue
+                        "primary-container": "#EFF6FF",
+                        "on-primary-container": "#1E40AF",
+                        "background": "#FFFFFF",
+                        "surface": "#FFFFFF",
+                        "surface-container": "#F8FAFC",
+                        "surface-container-high": "#F1F5F9",
+                        "on-surface": "#0F172A",
+                        "on-surface-variant": "#64748B",
+                        "outline-variant": "#E2E8F0",
+                        "error": "#EF4444",
+                        "secondary": "#64748B"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                        lg: "0.75rem",
+                        xl: "1rem",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        lg: "32px",
+                        base: "8px",
+                        sm: "8px",
+                        xl: "48px",
+                        md: "16px",
+                        xs: "4px",
+                        "container-max": "1280px",
+                        gutter: "24px"
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        };
+    </script>
+
+<!-- SideNavBar Shell -->
+<aside class="h-full w-64 fixed left-0 top-0 flex flex-col p-md bg-surface border-r border-outline-variant z-50">
+<div class="mb-xl px-sm">
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary">SUPER BERSIH</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Professional Partner</p>
+</div>
+<nav class="flex-1 space-y-base">
+<!-- Dashboard Tab -->
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<!-- Kelola Pesanan Tab -->
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-sm text-label-sm">Kelola Pesanan</span>
+</a>
+<!-- Daftar Harga Tab (Active) -->
+<a class="flex items-center gap-md p-md bg-primary-container text-on-primary-container font-bold rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-sm text-label-sm">Daftar Harga</span>
+</a>
+<!-- Pengaturan Tab -->
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-sm text-label-sm">Pengaturan</span>
+</a>
+</nav>
+<div class="mt-auto p-md bg-surface-container-low rounded-xl flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed font-bold">AS</div>
+<div class="overflow-hidden">
+<p class="font-label-sm text-label-sm font-bold truncate">Admin SUPER BERSIH</p>
+<p class="text-[10px] text-on-surface-variant">Administrator</p>
+</div>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 left-64 h-16 flex justify-between items-center px-lg bg-surface border-b border-outline-variant shadow-sm z-40">
+<div class="flex items-center gap-md bg-surface-container-low px-md py-xs rounded-full border border-outline-variant w-96">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-full placeholder:text-on-surface-variant" placeholder="Cari layanan atau harga..." type="text"/>
+</div>
+<div class="flex items-center gap-lg">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="help_outline">help_outline</button>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<button class="flex items-center gap-sm px-md py-xs bg-primary text-on-primary rounded-lg font-label-sm text-label-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                Tambah Layanan
+            </button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 min-h-screen">
+<div class="p-lg max-w-container-max mx-auto">
+<!-- Hero Header -->
+<div class="mb-xl flex justify-between items-end">
+<div>
+<nav class="flex items-center gap-xs text-on-surface-variant font-label-sm text-label-sm mb-xs">
+<span>Manajemen</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-primary font-bold">Daftar Harga</span>
+</nav>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Daftar Harga Layanan</h2>
+<p class="text-on-surface-variant font-body-md mt-xs">Kelola tarif layanan cuci kiloan, satuan, dan paket express Anda.</p>
+</div>
+<div class="flex gap-md">
+<button class="flex items-center gap-sm px-md py-base border border-outline-variant bg-surface text-on-surface rounded-lg font-label-sm text-label-sm hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+                        Ekspor PDF
+                    </button>
+</div>
+</div>
+<!-- Categories Tabs -->
+<div class="flex gap-md mb-lg p-xs bg-surface-container-high rounded-xl w-fit">
+<button class="px-xl py-md rounded-lg font-label-sm text-label-sm transition-all duration-200 bg-surface shadow-sm text-primary font-bold" id="tab-kiloan" onclick="switchTab('kiloan')">Kiloan</button>
+<button class="px-xl py-md rounded-lg font-label-sm text-label-sm transition-all duration-200 text-on-surface-variant hover:text-on-surface" id="tab-satuan" onclick="switchTab('satuan')">Satuan</button>
+<button class="px-xl py-md rounded-lg font-label-sm text-label-sm transition-all duration-200 text-on-surface-variant hover:text-on-surface" id="tab-karpet" onclick="switchTab('karpet')">Karpet</button>
+</div>
+<!-- Bento Pricing Grid -->
+<div class="grid grid-cols-12 gap-lg" id="price-grid-container">
+<!-- Pricing Card: Paket Reguler -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+<div>
+<span class="px-sm py-xs bg-secondary-container text-on-secondary-container rounded-full text-[10px] font-bold uppercase tracking-wider">Paling Laris</span>
+<h3 class="font-title-md text-title-md mt-sm">Paket Reguler</h3>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="schedule" data-weight="fill">schedule</span>
+</div>
+<div class="p-lg">
+<p class="text-on-surface-variant font-body-md mb-lg">Layanan cuci lipat standard dengan waktu pengerjaan 2-3 hari kerja.</p>
+<div class="space-y-md">
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Cuci Lipat (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 7.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Cuci Setrika (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 10.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Setrika Saja (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 6.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+</div>
+</div>
+<div class="px-lg py-md bg-surface-container-low border-t border-outline-variant flex justify-end">
+<button class="text-primary font-label-sm text-label-sm font-bold flex items-center gap-xs hover:underline">
+                            Lihat Detail <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Pricing Card: Paket Express -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border-l-4 border-l-primary">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center bg-primary-fixed/20">
+<div>
+<span class="px-sm py-xs bg-primary-container text-on-primary-container rounded-full text-[10px] font-bold uppercase tracking-wider">Premium</span>
+<h3 class="font-title-md text-title-md mt-sm">Paket Express</h3>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="bolt" data-weight="fill">bolt</span>
+</div>
+<div class="p-lg">
+<p class="text-on-surface-variant font-body-md mb-lg">Waktu pengerjaan super cepat, selesai dalam 6-12 jam (Sameday).</p>
+<div class="space-y-md">
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Cuci Lipat (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 12.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Cuci Setrika (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 18.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Setrika Saja (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 10.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+</div>
+</div>
+<div class="px-lg py-md bg-surface-container-low border-t border-outline-variant flex justify-end">
+<button class="text-primary font-label-sm text-label-sm font-bold flex items-center gap-xs hover:underline">
+                            Lihat Detail <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Bento Visual Insight Card -->
+<div class="col-span-12 lg:col-span-4 bg-inverse-surface text-inverse-on-surface rounded-xl p-lg flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-48 h-48 bg-primary/20 rounded-full blur-3xl -mr-24 -mt-24 transition-transform duration-500 group-hover:scale-110"></div>
+<div>
+<div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-lg">
+<span class="material-symbols-outlined text-on-primary" data-icon="trending_up">trending_up</span>
+</div>
+<h3 class="font-title-md text-title-md mb-sm">Insight Harga</h3>
+<p class="text-surface-variant font-body-md">Harga rata-rata kompetitor di area Anda untuk layanan Cuci Setrika adalah <strong>Rp 9.500/kg</strong>.</p>
+</div>
+<div class="mt-xl">
+<div class="p-md bg-white/10 backdrop-blur-md rounded-lg border border-white/10">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-label-sm text-label-sm">Penyesuaian Pasar</span>
+<span class="text-secondary-fixed font-bold">+5%</span>
+</div>
+<div class="w-full bg-white/20 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[85%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Simple Table List Layout for other services -->
+<div class="col-span-12 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden mt-lg shadow-sm">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-title-md text-title-md">Detail Item Satuan</h3>
+<div class="flex gap-md items-center">
+<button class="p-xs hover:bg-surface-container-high rounded-full transition-colors"><span class="material-symbols-outlined text-on-surface-variant" data-icon="filter_list">filter_list</span></button>
+<button class="p-xs hover:bg-surface-container-high rounded-full transition-colors"><span class="material-symbols-outlined text-on-surface-variant" data-icon="sort">sort</span></button>
+</div>
+</div>
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-bright border-b border-outline-variant">
+<tr>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Nama Item</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Kategori</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Harga Reguler</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Harga Express</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-center">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md font-body-md">Kemeja / Blouse</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">Atasan</td>
+<td class="px-lg py-md font-bold text-right">Rp 15.000</td>
+<td class="px-lg py-md font-bold text-right text-primary">Rp 25.000</td>
+<td class="px-lg py-md text-center">
+<button class="p-xs hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-xs hover:text-error transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md font-body-md">Jas / Blazer</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">Outerwear</td>
+<td class="px-lg py-md font-bold text-right">Rp 45.000</td>
+<td class="px-lg py-md font-bold text-right text-primary">Rp 65.000</td>
+<td class="px-lg py-md text-center">
+<button class="p-xs hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-xs hover:text-error transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md font-body-md">Bedcover (King Size)</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">Bedding</td>
+<td class="px-lg py-md font-bold text-right">Rp 55.000</td>
+<td class="px-lg py-md font-bold text-right text-primary">Rp 80.000</td>
+<td class="px-lg py-md text-center">
+<button class="p-xs hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-xs hover:text-error transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-lg bg-surface-bright flex justify-center">
+<button class="flex items-center gap-sm font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors">
+                            Lihat Semua 42 Item Satuan <span class="material-symbols-outlined" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Empty State / Footer Banner -->
+<div class="mt-xl p-xl bg-primary-fixed/10 border-2 border-dashed border-primary/20 rounded-2xl flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm mb-md">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="history">history</span>
+</div>
+<h4 class="font-title-md text-title-md">Riwayat Perubahan Harga</h4>
+<p class="text-on-surface-variant font-body-md max-w-md mx-auto mt-xs">Terakhir diupdate oleh <strong>Andi (Owner)</strong> pada 24 Okt 2023. Semua perubahan harga akan otomatis terupdate di sistem kasir dan aplikasi pelanggan.</p>
+<button class="mt-lg text-primary font-bold underline font-label-sm text-label-sm">Buka Log Aktivitas</button>
+</div>
+</div>
+</main>
+<!-- Floating Action Button Contextual (Hidden on Settings, but shown here as a main hub) -->
+<div class="fixed bottom-lg right-lg group">
+<div class="absolute bottom-full right-0 mb-md flex flex-col items-end gap-sm opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-300 translate-y-4 group-hover:translate-y-0">
+<button class="flex items-center gap-sm px-md py-sm bg-surface shadow-xl border border-outline-variant rounded-lg text-on-surface font-label-sm text-label-sm whitespace-nowrap hover:bg-surface-container-high transition-colors">
+                Update Harga Masal
+                <span class="material-symbols-outlined" data-icon="upload_file">upload_file</span>
+</button>
+<button class="flex items-center gap-sm px-md py-sm bg-surface shadow-xl border border-outline-variant rounded-lg text-on-surface font-label-sm text-label-sm whitespace-nowrap hover:bg-surface-container-high transition-colors">
+                Kategori Baru
+                <span class="material-symbols-outlined" data-icon="category">category</span>
+</button>
+</div>
+<button class="w-14 h-14 bg-primary text-on-primary rounded-2xl shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</button>
+</div>
+<script>
+        function switchTab(tab) {
+            const tabs = ['kiloan', 'satuan', 'karpet'];
+            tabs.forEach(t => {
+                const el = document.getElementById('tab-' + t);
+                if (t === tab) {
+                    el.classList.add('bg-surface', 'shadow-sm', 'text-primary', 'font-bold');
+                    el.classList.remove('text-on-surface-variant');
+                } else {
+                    el.classList.remove('bg-surface', 'shadow-sm', 'text-primary', 'font-bold');
+                    el.classList.add('text-on-surface-variant');
+                }
+            });
+            
+            // Micro-interaction: visual feedback for switching
+            const grid = document.getElementById('price-grid-container');
+            grid.style.opacity = '0';
+            grid.style.transform = 'translateY(10px)';
+            
+            setTimeout(() => {
+                grid.style.opacity = '1';
+                grid.style.transform = 'translateY(0px)';
+                grid.style.transition = 'all 0.4s ease';
+            }, 100);
+        }
+    </script>
+
+</div>
+<div id="page-3" class="page-content hidden">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+        }
+        .analytical-border {
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e0;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#afc8f2",
+                        "surface-bright": "#f8f9fb",
+                        "primary-fixed": "#d5e3ff",
+                        "on-tertiary-fixed": "#301400",
+                        "surface-variant": "#dfe2e7",
+                        "primary-fixed-dim": "#afc8f2",
+                        "surface-container-high": "#e4e7eb",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#131c2a",
+                        "surface-container-highest": "#dee1e6",
+                        "on-tertiary-container": "#b68059",
+                        outline: "#717781",
+                        primary: "#0a2540", // Deeper blue for technical feel
+                        "on-error-container": "#93000a",
+                        "primary-container": "#1e3a5a",
+                        "on-primary-fixed": "#001c3b",
+                        "on-secondary-fixed-variant": "#3e4756",
+                        "tertiary-container": "#3d1c00",
+                        "on-surface": "#191c20",
+                        "tertiary-fixed-dim": "#f7ba8e",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#d9dee3",
+                        "on-tertiary-fixed-variant": "#673d1b",
+                        "secondary-fixed": "#dae3f6",
+                        "on-background": "#191c20",
+                        surface: "#f8f9fb",
+                        "inverse-on-surface": "#f1f1f4",
+                        "tertiary-fixed": "#ffdcc5",
+                        "on-secondary-container": "#525e71",
+                        background: "#f0f2f5", // Slightly grayer background
+                        "on-primary-fixed-variant": "#2b4566",
+                        error: "#ba1a1a",
+                        "surface-container-low": "#eff1f4",
+                        "surface-tint": "#0a2540",
+                        "secondary-container": "#d7e0f3",
+                        secondary: "#4a5568", // Muted gray-blue
+                        "on-surface-variant": "#44474e",
+                        "secondary-fixed-dim": "#bec7d9",
+                        "outline-variant": "#c4c7cf",
+                        "inverse-surface": "#2e3135",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#d0e1fd",
+                        "surface-container-lowest": "#ffffff",
+                        tertiary: "#1e0a00",
+                        "surface-container": "#ecedf2"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.125rem",
+                        lg: "0.375rem",
+                        xl: "0.5rem",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        lg: "20px",
+                        base: "8px",
+                        sm: "6px",
+                        xl: "32px",
+                        md: "12px",
+                        xs: "4px",
+                        "container-max": "1280px",
+                        gutter: "16px"
+                    },
+                    fontFamily: {
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "title-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        headline: ["Inter"],
+                        display: ["Inter"],
+                        body: ["Inter"],
+                        label: ["Inter"]
+                    },
+                    fontSize: {
+                        "headline-lg": ["24px", {lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "700"}],
+                        "label-sm": ["11px", {lineHeight: "14px", letterSpacing: "0.02em", fontWeight: "600"}],
+                        "body-md": ["13px", {lineHeight: "18px", fontWeight: "400"}],
+                        "title-md": ["16px", {lineHeight: "24px", fontWeight: "600"}],
+                        "headline-lg-mobile": ["20px", {lineHeight: "28px", fontWeight: "600"}],
+                        "display-lg": ["32px", {lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700"}],
+                        "body-lg": ["15px", {lineHeight: "22px", fontWeight: "400"}]
+                    }
+                }
+            }
+        };
+    </script>
+
+<!-- SideNavBar Shell -->
+<aside class="h-full w-64 fixed left-0 top-0 flex flex-col p-md bg-surface border-r border-outline-variant z-50">
+<div class="mb-xl px-sm">
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary">SUPER BERSIH</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Professional Partner</p>
+</div>
+<nav class="flex-1 space-y-base">
+<!-- Dashboard Tab -->
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<!-- Kelola Pesanan Tab -->
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-sm text-label-sm">Kelola Pesanan</span>
+</a>
+<!-- Daftar Harga Tab (Active) -->
+<a class="flex items-center gap-md p-md bg-primary-container text-on-primary-container font-bold rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-sm text-label-sm">Daftar Harga</span>
+</a>
+<!-- Pengaturan Tab -->
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-sm text-label-sm">Pengaturan</span>
+</a>
+</nav>
+<div class="mt-auto p-md bg-surface-container-low rounded-xl flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed font-bold">AS</div>
+<div class="overflow-hidden">
+<p class="font-label-sm text-label-sm font-bold truncate">Admin SUPER BERSIH</p>
+<p class="text-[10px] text-on-surface-variant">Administrator</p>
+</div>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 left-64 h-16 flex justify-between items-center px-lg bg-surface border-b border-outline-variant shadow-sm z-40">
+<div class="flex items-center gap-md bg-surface-container-low px-md py-xs rounded-full border border-outline-variant w-96">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-full placeholder:text-on-surface-variant" placeholder="Cari layanan atau harga..." type="text"/>
+</div>
+<div class="flex items-center gap-lg">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="help_outline">help_outline</button>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<button class="flex items-center gap-sm px-md py-xs bg-primary text-on-primary rounded-lg font-label-sm text-label-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                Tambah Layanan
+            </button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 min-h-screen">
+<div class="p-lg max-w-container-max mx-auto">
+<!-- Hero Header -->
+<div class="mb-xl flex justify-between items-end">
+<div>
+<nav class="flex items-center gap-xs text-on-surface-variant font-label-sm text-label-sm mb-xs">
+<span>Manajemen</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-primary font-bold">Daftar Harga</span>
+</nav>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Daftar Harga Layanan</h2>
+<p class="text-on-surface-variant font-body-md mt-xs">Kelola tarif layanan cuci kiloan, satuan, dan paket express Anda.</p>
+</div>
+<div class="flex gap-md">
+<button class="flex items-center gap-sm px-md py-base border border-outline-variant bg-surface text-on-surface rounded-lg font-label-sm text-label-sm hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+                        Ekspor PDF
+                    </button>
+</div>
+</div>
+<!-- Categories Tabs -->
+<div class="flex gap-md mb-lg p-xs bg-surface-container-high rounded-xl w-fit">
+<button class="px-xl py-md rounded-lg font-label-sm text-label-sm transition-all duration-200 bg-surface shadow-sm text-primary font-bold" id="tab-kiloan" onclick="switchTab('kiloan')">Kiloan</button>
+<button class="px-xl py-md rounded-lg font-label-sm text-label-sm transition-all duration-200 text-on-surface-variant hover:text-on-surface" id="tab-satuan" onclick="switchTab('satuan')">Satuan</button>
+<button class="px-xl py-md rounded-lg font-label-sm text-label-sm transition-all duration-200 text-on-surface-variant hover:text-on-surface" id="tab-karpet" onclick="switchTab('karpet')">Karpet</button>
+</div>
+<!-- Bento Pricing Grid -->
+<div class="grid grid-cols-12 gap-lg" id="price-grid-container">
+<!-- Pricing Card: Paket Reguler -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+<div>
+<span class="px-sm py-xs bg-secondary-container text-on-secondary-container rounded-full text-[10px] font-bold uppercase tracking-wider">Paling Laris</span>
+<h3 class="font-title-md text-title-md mt-sm">Paket Reguler</h3>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="schedule" data-weight="fill">schedule</span>
+</div>
+<div class="p-lg">
+<p class="text-on-surface-variant font-body-md mb-lg">Layanan cuci lipat standard dengan waktu pengerjaan 2-3 hari kerja.</p>
+<div class="space-y-md">
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Cuci Lipat (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 7.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Cuci Setrika (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 10.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Setrika Saja (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 6.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+</div>
+</div>
+<div class="px-lg py-md bg-surface-container-low border-t border-outline-variant flex justify-end">
+<button class="text-primary font-label-sm text-label-sm font-bold flex items-center gap-xs hover:underline">
+                            Lihat Detail <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Pricing Card: Paket Express -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border-l-4 border-l-primary">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center bg-primary-fixed/20">
+<div>
+<span class="px-sm py-xs bg-primary-container text-on-primary-container rounded-full text-[10px] font-bold uppercase tracking-wider">Premium</span>
+<h3 class="font-title-md text-title-md mt-sm">Paket Express</h3>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="bolt" data-weight="fill">bolt</span>
+</div>
+<div class="p-lg">
+<p class="text-on-surface-variant font-body-md mb-lg">Waktu pengerjaan super cepat, selesai dalam 6-12 jam (Sameday).</p>
+<div class="space-y-md">
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Cuci Lipat (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 12.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Cuci Setrika (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 18.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Setrika Saja (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 10.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+</div>
+</div>
+<div class="px-lg py-md bg-surface-container-low border-t border-outline-variant flex justify-end">
+<button class="text-primary font-label-sm text-label-sm font-bold flex items-center gap-xs hover:underline">
+                            Lihat Detail <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Bento Visual Insight Card -->
+<div class="col-span-12 lg:col-span-4 bg-inverse-surface text-inverse-on-surface rounded-xl p-lg flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-48 h-48 bg-primary/20 rounded-full blur-3xl -mr-24 -mt-24 transition-transform duration-500 group-hover:scale-110"></div>
+<div>
+<div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-lg">
+<span class="material-symbols-outlined text-on-primary" data-icon="trending_up">trending_up</span>
+</div>
+<h3 class="font-title-md text-title-md mb-sm">Insight Harga</h3>
+<p class="text-surface-variant font-body-md">Harga rata-rata kompetitor di area Anda untuk layanan Cuci Setrika adalah <strong>Rp 9.500/kg</strong>.</p>
+</div>
+<div class="mt-xl">
+<div class="p-md bg-white/10 backdrop-blur-md rounded-lg border border-white/10">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-label-sm text-label-sm">Penyesuaian Pasar</span>
+<span class="text-secondary-fixed font-bold">+5%</span>
+</div>
+<div class="w-full bg-white/20 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[85%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Simple Table List Layout for other services -->
+<div class="col-span-12 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden mt-lg shadow-sm">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-title-md text-title-md">Detail Item Satuan</h3>
+<div class="flex gap-md items-center">
+<button class="p-xs hover:bg-surface-container-high rounded-full transition-colors"><span class="material-symbols-outlined text-on-surface-variant" data-icon="filter_list">filter_list</span></button>
+<button class="p-xs hover:bg-surface-container-high rounded-full transition-colors"><span class="material-symbols-outlined text-on-surface-variant" data-icon="sort">sort</span></button>
+</div>
+</div>
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-bright border-b border-outline-variant">
+<tr>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Nama Item</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Kategori</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Harga Reguler</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Harga Express</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-center">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md font-body-md">Kemeja / Blouse</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">Atasan</td>
+<td class="px-lg py-md font-bold text-right">Rp 15.000</td>
+<td class="px-lg py-md font-bold text-right text-primary">Rp 25.000</td>
+<td class="px-lg py-md text-center">
+<button class="p-xs hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-xs hover:text-error transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md font-body-md">Jas / Blazer</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">Outerwear</td>
+<td class="px-lg py-md font-bold text-right">Rp 45.000</td>
+<td class="px-lg py-md font-bold text-right text-primary">Rp 65.000</td>
+<td class="px-lg py-md text-center">
+<button class="p-xs hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-xs hover:text-error transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md font-body-md">Bedcover (King Size)</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">Bedding</td>
+<td class="px-lg py-md font-bold text-right">Rp 55.000</td>
+<td class="px-lg py-md font-bold text-right text-primary">Rp 80.000</td>
+<td class="px-lg py-md text-center">
+<button class="p-xs hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-xs hover:text-error transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-lg bg-surface-bright flex justify-center">
+<button class="flex items-center gap-sm font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors">
+                            Lihat Semua 42 Item Satuan <span class="material-symbols-outlined" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Empty State / Footer Banner -->
+<div class="mt-xl p-xl bg-primary-fixed/10 border-2 border-dashed border-primary/20 rounded-2xl flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm mb-md">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="history">history</span>
+</div>
+<h4 class="font-title-md text-title-md">Riwayat Perubahan Harga</h4>
+<p class="text-on-surface-variant font-body-md max-w-md mx-auto mt-xs">Terakhir diupdate oleh <strong>Andi (Owner)</strong> pada 24 Okt 2023. Semua perubahan harga akan otomatis terupdate di sistem kasir dan aplikasi pelanggan.</p>
+<button class="mt-lg text-primary font-bold underline font-label-sm text-label-sm">Buka Log Aktivitas</button>
+</div>
+</div>
+</main>
+<!-- Floating Action Button Contextual (Hidden on Settings, but shown here as a main hub) -->
+<div class="fixed bottom-lg right-lg group">
+<div class="absolute bottom-full right-0 mb-md flex flex-col items-end gap-sm opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-300 translate-y-4 group-hover:translate-y-0">
+<button class="flex items-center gap-sm px-md py-sm bg-surface shadow-xl border border-outline-variant rounded-lg text-on-surface font-label-sm text-label-sm whitespace-nowrap hover:bg-surface-container-high transition-colors">
+                Update Harga Masal
+                <span class="material-symbols-outlined" data-icon="upload_file">upload_file</span>
+</button>
+<button class="flex items-center gap-sm px-md py-sm bg-surface shadow-xl border border-outline-variant rounded-lg text-on-surface font-label-sm text-label-sm whitespace-nowrap hover:bg-surface-container-high transition-colors">
+                Kategori Baru
+                <span class="material-symbols-outlined" data-icon="category">category</span>
+</button>
+</div>
+<button class="w-14 h-14 bg-primary text-on-primary rounded-2xl shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</button>
+</div>
+<script>
+        function switchTab(tab) {
+            const tabs = ['kiloan', 'satuan', 'karpet'];
+            tabs.forEach(t => {
+                const el = document.getElementById('tab-' + t);
+                if (t === tab) {
+                    el.classList.add('bg-surface', 'shadow-sm', 'text-primary', 'font-bold');
+                    el.classList.remove('text-on-surface-variant');
+                } else {
+                    el.classList.remove('bg-surface', 'shadow-sm', 'text-primary', 'font-bold');
+                    el.classList.add('text-on-surface-variant');
+                }
+            });
+            
+            // Micro-interaction: visual feedback for switching
+            const grid = document.getElementById('price-grid-container');
+            grid.style.opacity = '0';
+            grid.style.transform = 'translateY(10px)';
+            
+            setTimeout(() => {
+                grid.style.opacity = '1';
+                grid.style.transform = 'translateY(0px)';
+                grid.style.transition = 'all 0.4s ease';
+            }, 100);
+        }
+    </script>
+
+</div>
+<div id="page-4" class="page-content hidden">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c1c6d7;
+            border-radius: 10px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(225, 227, 228, 0.5);
+        }
+    </style>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-tertiary": "#ffffff", "inverse-primary": "#afc8f2", "surface-bright": "#faf9fc", "primary-fixed": "#d5e3ff", "on-tertiary-fixed": "#301400", "surface-variant": "#e3e2e5", "primary-fixed-dim": "#afc8f2", "surface-container-high": "#e9e7eb", "on-primary": "#ffffff", "on-error": "#ffffff", "on-secondary-fixed": "#131c2a", "surface-container-highest": "#e3e2e5", "on-tertiary-container": "#b68059", outline: "#74777f", primary: "#001026", "on-error-container": "#93000a", "primary-container": "#072547", "on-primary-fixed": "#001c3b", "on-secondary-fixed-variant": "#3e4756", "tertiary-container": "#3d1c00", "on-surface": "#1a1c1e", "tertiary-fixed-dim": "#f7ba8e", "on-secondary": "#ffffff", "surface-dim": "#dbd9dd", "on-tertiary-fixed-variant": "#673d1b", "secondary-fixed": "#dae3f6", "on-background": "#1a1c1e", surface: "#faf9fc", "inverse-on-surface": "#f2f0f4", "tertiary-fixed": "#ffdcc5", "on-secondary-container": "#5a6373", background: "#faf9fc", "on-primary-fixed-variant": "#2f476b", error: "#ba1a1a", "surface-container-low": "#f4f3f6", "surface-tint": "#475f84", "secondary-container": "#d7e0f3", secondary: "#565f6f", "on-surface-variant": "#43474e", "secondary-fixed-dim": "#bec7d9", "outline-variant": "#c4c6cf", "inverse-surface": "#2f3033", "error-container": "#ffdad6", "on-primary-container": "#758db5", "surface-container-lowest": "#ffffff", tertiary: "#1e0a00", "surface-container": "#efedf1"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {lg: "24px", base: "8px", sm: "8px", xl: "40px", md: "16px", xs: "4px", "container-max": "1280px", gutter: "20px"}, fontFamily: {"headline-lg": ["Inter"], "label-sm": ["Inter"], "body-md": ["Inter"], "title-md": ["Inter"], "headline-lg-mobile": ["Inter"], "display-lg": ["Inter"], "body-lg": ["Inter"], headline: ["Inter"], display: ["Inter"], body: ["Inter"], label: ["Inter"]}, fontSize: {"headline-lg": ["32px", {lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600"}], "label-sm": ["12px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500"}], "body-md": ["14px", {lineHeight: "20px", fontWeight: "400"}], "title-md": ["20px", {lineHeight: "28px", fontWeight: "600"}], "headline-lg-mobile": ["24px", {lineHeight: "32px", fontWeight: "600"}], "display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700"}], "body-lg": ["16px", {lineHeight: "24px", fontWeight: "400"}]}}}};</script>
+
+<!-- SideNavBar Shell -->
+<aside class="h-full w-64 fixed left-0 top-0 flex flex-col p-md bg-surface border-r border-outline-variant z-50">
+<div class="mb-xl px-sm">
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary">SUPER BERSIH</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Professional Partner</p>
+</div>
+<nav class="flex-1 space-y-base">
+<!-- Dashboard Tab -->
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<!-- Kelola Pesanan Tab -->
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-sm text-label-sm">Kelola Pesanan</span>
+</a>
+<!-- Daftar Harga Tab (Active) -->
+<a class="flex items-center gap-md p-md bg-primary-container text-on-primary-container font-bold rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-sm text-label-sm">Daftar Harga</span>
+</a>
+<!-- Pengaturan Tab -->
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-sm text-label-sm">Pengaturan</span>
+</a>
+</nav>
+<div class="mt-auto p-md bg-surface-container-low rounded-xl flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed font-bold">AS</div>
+<div class="overflow-hidden">
+<p class="font-label-sm text-label-sm font-bold truncate">Admin SUPER BERSIH</p>
+<p class="text-[10px] text-on-surface-variant">Administrator</p>
+</div>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 left-64 h-16 flex justify-between items-center px-lg bg-surface border-b border-outline-variant shadow-sm z-40">
+<div class="flex items-center gap-md bg-surface-container-low px-md py-xs rounded-full border border-outline-variant w-96">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-full placeholder:text-on-surface-variant" placeholder="Cari layanan atau harga..." type="text"/>
+</div>
+<div class="flex items-center gap-lg">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="help_outline">help_outline</button>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<button class="flex items-center gap-sm px-md py-xs bg-primary text-on-primary rounded-lg font-label-sm text-label-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                Tambah Layanan
+            </button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 min-h-screen">
+<div class="p-lg max-w-container-max mx-auto">
+<!-- Hero Header -->
+<div class="mb-xl flex justify-between items-end">
+<div>
+<nav class="flex items-center gap-xs text-on-surface-variant font-label-sm text-label-sm mb-xs">
+<span>Manajemen</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-primary font-bold">Daftar Harga</span>
+</nav>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Daftar Harga Layanan</h2>
+<p class="text-on-surface-variant font-body-md mt-xs">Kelola tarif layanan cuci kiloan, satuan, dan paket express Anda.</p>
+</div>
+<div class="flex gap-md">
+<button class="flex items-center gap-sm px-md py-base border border-outline-variant bg-surface text-on-surface rounded-lg font-label-sm text-label-sm hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+                        Ekspor PDF
+                    </button>
+</div>
+</div>
+<!-- Categories Tabs -->
+<div class="flex gap-md mb-lg p-xs bg-surface-container-high rounded-xl w-fit">
+<button class="px-xl py-md rounded-lg font-label-sm text-label-sm transition-all duration-200 bg-surface shadow-sm text-primary font-bold" id="tab-kiloan" onclick="switchTab('kiloan')">Kiloan</button>
+<button class="px-xl py-md rounded-lg font-label-sm text-label-sm transition-all duration-200 text-on-surface-variant hover:text-on-surface" id="tab-satuan" onclick="switchTab('satuan')">Satuan</button>
+<button class="px-xl py-md rounded-lg font-label-sm text-label-sm transition-all duration-200 text-on-surface-variant hover:text-on-surface" id="tab-karpet" onclick="switchTab('karpet')">Karpet</button>
+</div>
+<!-- Bento Pricing Grid -->
+<div class="grid grid-cols-12 gap-lg" id="price-grid-container">
+<!-- Pricing Card: Paket Reguler -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+<div>
+<span class="px-sm py-xs bg-secondary-container text-on-secondary-container rounded-full text-[10px] font-bold uppercase tracking-wider">Paling Laris</span>
+<h3 class="font-title-md text-title-md mt-sm">Paket Reguler</h3>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="schedule" data-weight="fill">schedule</span>
+</div>
+<div class="p-lg">
+<p class="text-on-surface-variant font-body-md mb-lg">Layanan cuci lipat standard dengan waktu pengerjaan 2-3 hari kerja.</p>
+<div class="space-y-md">
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Cuci Lipat (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 7.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Cuci Setrika (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 10.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Setrika Saja (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 6.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+</div>
+</div>
+<div class="px-lg py-md bg-surface-container-low border-t border-outline-variant flex justify-end">
+<button class="text-primary font-label-sm text-label-sm font-bold flex items-center gap-xs hover:underline">
+                            Lihat Detail <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Pricing Card: Paket Express -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border-l-4 border-l-primary">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center bg-primary-fixed/20">
+<div>
+<span class="px-sm py-xs bg-primary-container text-on-primary-container rounded-full text-[10px] font-bold uppercase tracking-wider">Premium</span>
+<h3 class="font-title-md text-title-md mt-sm">Paket Express</h3>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="bolt" data-weight="fill">bolt</span>
+</div>
+<div class="p-lg">
+<p class="text-on-surface-variant font-body-md mb-lg">Waktu pengerjaan super cepat, selesai dalam 6-12 jam (Sameday).</p>
+<div class="space-y-md">
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Cuci Lipat (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 12.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Cuci Setrika (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 18.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Setrika Saja (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 10.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+</div>
+</div>
+<div class="px-lg py-md bg-surface-container-low border-t border-outline-variant flex justify-end">
+<button class="text-primary font-label-sm text-label-sm font-bold flex items-center gap-xs hover:underline">
+                            Lihat Detail <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Bento Visual Insight Card -->
+<div class="col-span-12 lg:col-span-4 bg-inverse-surface text-inverse-on-surface rounded-xl p-lg flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-48 h-48 bg-primary/20 rounded-full blur-3xl -mr-24 -mt-24 transition-transform duration-500 group-hover:scale-110"></div>
+<div>
+<div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-lg">
+<span class="material-symbols-outlined text-on-primary" data-icon="trending_up">trending_up</span>
+</div>
+<h3 class="font-title-md text-title-md mb-sm">Insight Harga</h3>
+<p class="text-surface-variant font-body-md">Harga rata-rata kompetitor di area Anda untuk layanan Cuci Setrika adalah <strong>Rp 9.500/kg</strong>.</p>
+</div>
+<div class="mt-xl">
+<div class="p-md bg-white/10 backdrop-blur-md rounded-lg border border-white/10">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-label-sm text-label-sm">Penyesuaian Pasar</span>
+<span class="text-secondary-fixed font-bold">+5%</span>
+</div>
+<div class="w-full bg-white/20 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[85%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Simple Table List Layout for other services -->
+<div class="col-span-12 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden mt-lg shadow-sm">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-title-md text-title-md">Detail Item Satuan</h3>
+<div class="flex gap-md items-center">
+<button class="p-xs hover:bg-surface-container-high rounded-full transition-colors"><span class="material-symbols-outlined text-on-surface-variant" data-icon="filter_list">filter_list</span></button>
+<button class="p-xs hover:bg-surface-container-high rounded-full transition-colors"><span class="material-symbols-outlined text-on-surface-variant" data-icon="sort">sort</span></button>
+</div>
+</div>
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-bright border-b border-outline-variant">
+<tr>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Nama Item</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Kategori</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Harga Reguler</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Harga Express</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-center">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md font-body-md">Kemeja / Blouse</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">Atasan</td>
+<td class="px-lg py-md font-bold text-right">Rp 15.000</td>
+<td class="px-lg py-md font-bold text-right text-primary">Rp 25.000</td>
+<td class="px-lg py-md text-center">
+<button class="p-xs hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-xs hover:text-error transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md font-body-md">Jas / Blazer</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">Outerwear</td>
+<td class="px-lg py-md font-bold text-right">Rp 45.000</td>
+<td class="px-lg py-md font-bold text-right text-primary">Rp 65.000</td>
+<td class="px-lg py-md text-center">
+<button class="p-xs hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-xs hover:text-error transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md font-body-md">Bedcover (King Size)</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">Bedding</td>
+<td class="px-lg py-md font-bold text-right">Rp 55.000</td>
+<td class="px-lg py-md font-bold text-right text-primary">Rp 80.000</td>
+<td class="px-lg py-md text-center">
+<button class="p-xs hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-xs hover:text-error transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-lg bg-surface-bright flex justify-center">
+<button class="flex items-center gap-sm font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors">
+                            Lihat Semua 42 Item Satuan <span class="material-symbols-outlined" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Empty State / Footer Banner -->
+<div class="mt-xl p-xl bg-primary-fixed/10 border-2 border-dashed border-primary/20 rounded-2xl flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm mb-md">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="history">history</span>
+</div>
+<h4 class="font-title-md text-title-md">Riwayat Perubahan Harga</h4>
+<p class="text-on-surface-variant font-body-md max-w-md mx-auto mt-xs">Terakhir diupdate oleh <strong>Andi (Owner)</strong> pada 24 Okt 2023. Semua perubahan harga akan otomatis terupdate di sistem kasir dan aplikasi pelanggan.</p>
+<button class="mt-lg text-primary font-bold underline font-label-sm text-label-sm">Buka Log Aktivitas</button>
+</div>
+</div>
+</main>
+<!-- Floating Action Button Contextual (Hidden on Settings, but shown here as a main hub) -->
+<div class="fixed bottom-lg right-lg group">
+<div class="absolute bottom-full right-0 mb-md flex flex-col items-end gap-sm opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-300 translate-y-4 group-hover:translate-y-0">
+<button class="flex items-center gap-sm px-md py-sm bg-surface shadow-xl border border-outline-variant rounded-lg text-on-surface font-label-sm text-label-sm whitespace-nowrap hover:bg-surface-container-high transition-colors">
+                Update Harga Masal
+                <span class="material-symbols-outlined" data-icon="upload_file">upload_file</span>
+</button>
+<button class="flex items-center gap-sm px-md py-sm bg-surface shadow-xl border border-outline-variant rounded-lg text-on-surface font-label-sm text-label-sm whitespace-nowrap hover:bg-surface-container-high transition-colors">
+                Kategori Baru
+                <span class="material-symbols-outlined" data-icon="category">category</span>
+</button>
+</div>
+<button class="w-14 h-14 bg-primary text-on-primary rounded-2xl shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</button>
+</div>
+<script>
+        function switchTab(tab) {
+            const tabs = ['kiloan', 'satuan', 'karpet'];
+            tabs.forEach(t => {
+                const el = document.getElementById('tab-' + t);
+                if (t === tab) {
+                    el.classList.add('bg-surface', 'shadow-sm', 'text-primary', 'font-bold');
+                    el.classList.remove('text-on-surface-variant');
+                } else {
+                    el.classList.remove('bg-surface', 'shadow-sm', 'text-primary', 'font-bold');
+                    el.classList.add('text-on-surface-variant');
+                }
+            });
+            
+            // Micro-interaction: visual feedback for switching
+            const grid = document.getElementById('price-grid-container');
+            grid.style.opacity = '0';
+            grid.style.transform = 'translateY(10px)';
+            
+            setTimeout(() => {
+                grid.style.opacity = '1';
+                grid.style.transform = 'translateY(0px)';
+                grid.style.transition = 'all 0.4s ease';
+            }, 100);
+        }
+    </script>
+
+</div>
+<div id="page-5" class="page-content hidden">
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid #E9ECEF;
+        }
+    </style>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-tertiary": "#ffffff", "inverse-primary": "#afc8f2", "surface-bright": "#faf9fc", "primary-fixed": "#d5e3ff", "on-tertiary-fixed": "#301400", "surface-variant": "#e3e2e5", "primary-fixed-dim": "#afc8f2", "surface-container-high": "#e9e7eb", "on-primary": "#ffffff", "on-error": "#ffffff", "on-secondary-fixed": "#131c2a", "surface-container-highest": "#e3e2e5", "on-tertiary-container": "#b68059", outline: "#74777f", primary: "#001026", "on-error-container": "#93000a", "primary-container": "#072547", "on-primary-fixed": "#001c3b", "on-secondary-fixed-variant": "#3e4756", "tertiary-container": "#3d1c00", "on-surface": "#1a1c1e", "tertiary-fixed-dim": "#f7ba8e", "on-secondary": "#ffffff", "surface-dim": "#dbd9dd", "on-tertiary-fixed-variant": "#673d1b", "secondary-fixed": "#dae3f6", "on-background": "#1a1c1e", surface: "#faf9fc", "inverse-on-surface": "#f2f0f4", "tertiary-fixed": "#ffdcc5", "on-secondary-container": "#5a6373", background: "#faf9fc", "on-primary-fixed-variant": "#2f476b", error: "#ba1a1a", "surface-container-low": "#f4f3f6", "surface-tint": "#475f84", "secondary-container": "#d7e0f3", secondary: "#565f6f", "on-surface-variant": "#43474e", "secondary-fixed-dim": "#bec7d9", "outline-variant": "#c4c6cf", "inverse-surface": "#2f3033", "error-container": "#ffdad6", "on-primary-container": "#758db5", "surface-container-lowest": "#ffffff", tertiary: "#1e0a00", "surface-container": "#efedf1"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {lg: "24px", base: "8px", sm: "8px", xl: "40px", md: "16px", xs: "4px", "container-max": "1280px", gutter: "20px"}, fontFamily: {"headline-lg": ["Inter"], "label-sm": ["Inter"], "body-md": ["Inter"], "title-md": ["Inter"], "headline-lg-mobile": ["Inter"], "display-lg": ["Inter"], "body-lg": ["Inter"], headline: ["Inter"], display: ["Inter"], body: ["Inter"], label: ["Inter"]}, fontSize: {"headline-lg": ["32px", {lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600"}], "label-sm": ["12px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500"}], "body-md": ["14px", {lineHeight: "20px", fontWeight: "400"}], "title-md": ["20px", {lineHeight: "28px", fontWeight: "600"}], "headline-lg-mobile": ["24px", {lineHeight: "32px", fontWeight: "600"}], "display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700"}], "body-lg": ["16px", {lineHeight: "24px", fontWeight: "400"}]}}}};</script>
+
+<!-- SideNavBar Shell -->
+<aside class="h-full w-64 fixed left-0 top-0 flex flex-col p-md bg-surface border-r border-outline-variant z-50">
+<div class="mb-xl px-sm">
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary">SUPER BERSIH</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Professional Partner</p>
+</div>
+<nav class="flex-1 space-y-base">
+<!-- Dashboard Tab -->
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<!-- Kelola Pesanan Tab -->
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-sm text-label-sm">Kelola Pesanan</span>
+</a>
+<!-- Daftar Harga Tab (Active) -->
+<a class="flex items-center gap-md p-md bg-primary-container text-on-primary-container font-bold rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-sm text-label-sm">Daftar Harga</span>
+</a>
+<!-- Pengaturan Tab -->
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-sm text-label-sm">Pengaturan</span>
+</a>
+</nav>
+<div class="mt-auto p-md bg-surface-container-low rounded-xl flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed font-bold">AS</div>
+<div class="overflow-hidden">
+<p class="font-label-sm text-label-sm font-bold truncate">Admin SUPER BERSIH</p>
+<p class="text-[10px] text-on-surface-variant">Administrator</p>
+</div>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 left-64 h-16 flex justify-between items-center px-lg bg-surface border-b border-outline-variant shadow-sm z-40">
+<div class="flex items-center gap-md bg-surface-container-low px-md py-xs rounded-full border border-outline-variant w-96">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-full placeholder:text-on-surface-variant" placeholder="Cari layanan atau harga..." type="text"/>
+</div>
+<div class="flex items-center gap-lg">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="help_outline">help_outline</button>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<button class="flex items-center gap-sm px-md py-xs bg-primary text-on-primary rounded-lg font-label-sm text-label-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                Tambah Layanan
+            </button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 min-h-screen">
+<div class="p-lg max-w-container-max mx-auto">
+<!-- Hero Header -->
+<div class="mb-xl flex justify-between items-end">
+<div>
+<nav class="flex items-center gap-xs text-on-surface-variant font-label-sm text-label-sm mb-xs">
+<span>Manajemen</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-primary font-bold">Daftar Harga</span>
+</nav>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Daftar Harga Layanan</h2>
+<p class="text-on-surface-variant font-body-md mt-xs">Kelola tarif layanan cuci kiloan, satuan, dan paket express Anda.</p>
+</div>
+<div class="flex gap-md">
+<button class="flex items-center gap-sm px-md py-base border border-outline-variant bg-surface text-on-surface rounded-lg font-label-sm text-label-sm hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+                        Ekspor PDF
+                    </button>
+</div>
+</div>
+<!-- Categories Tabs -->
+<div class="flex gap-md mb-lg p-xs bg-surface-container-high rounded-xl w-fit">
+<button class="px-xl py-md rounded-lg font-label-sm text-label-sm transition-all duration-200 bg-surface shadow-sm text-primary font-bold" id="tab-kiloan" onclick="switchTab('kiloan')">Kiloan</button>
+<button class="px-xl py-md rounded-lg font-label-sm text-label-sm transition-all duration-200 text-on-surface-variant hover:text-on-surface" id="tab-satuan" onclick="switchTab('satuan')">Satuan</button>
+<button class="px-xl py-md rounded-lg font-label-sm text-label-sm transition-all duration-200 text-on-surface-variant hover:text-on-surface" id="tab-karpet" onclick="switchTab('karpet')">Karpet</button>
+</div>
+<!-- Bento Pricing Grid -->
+<div class="grid grid-cols-12 gap-lg" id="price-grid-container">
+<!-- Pricing Card: Paket Reguler -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+<div>
+<span class="px-sm py-xs bg-secondary-container text-on-secondary-container rounded-full text-[10px] font-bold uppercase tracking-wider">Paling Laris</span>
+<h3 class="font-title-md text-title-md mt-sm">Paket Reguler</h3>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="schedule" data-weight="fill">schedule</span>
+</div>
+<div class="p-lg">
+<p class="text-on-surface-variant font-body-md mb-lg">Layanan cuci lipat standard dengan waktu pengerjaan 2-3 hari kerja.</p>
+<div class="space-y-md">
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Cuci Lipat (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 7.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Cuci Setrika (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 10.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Setrika Saja (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 6.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+</div>
+</div>
+<div class="px-lg py-md bg-surface-container-low border-t border-outline-variant flex justify-end">
+<button class="text-primary font-label-sm text-label-sm font-bold flex items-center gap-xs hover:underline">
+                            Lihat Detail <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Pricing Card: Paket Express -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border-l-4 border-l-primary">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center bg-primary-fixed/20">
+<div>
+<span class="px-sm py-xs bg-primary-container text-on-primary-container rounded-full text-[10px] font-bold uppercase tracking-wider">Premium</span>
+<h3 class="font-title-md text-title-md mt-sm">Paket Express</h3>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="bolt" data-weight="fill">bolt</span>
+</div>
+<div class="p-lg">
+<p class="text-on-surface-variant font-body-md mb-lg">Waktu pengerjaan super cepat, selesai dalam 6-12 jam (Sameday).</p>
+<div class="space-y-md">
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Cuci Lipat (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 12.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Cuci Setrika (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 18.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Setrika Saja (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 10.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+</div>
+</div>
+<div class="px-lg py-md bg-surface-container-low border-t border-outline-variant flex justify-end">
+<button class="text-primary font-label-sm text-label-sm font-bold flex items-center gap-xs hover:underline">
+                            Lihat Detail <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Bento Visual Insight Card -->
+<div class="col-span-12 lg:col-span-4 bg-inverse-surface text-inverse-on-surface rounded-xl p-lg flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-48 h-48 bg-primary/20 rounded-full blur-3xl -mr-24 -mt-24 transition-transform duration-500 group-hover:scale-110"></div>
+<div>
+<div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-lg">
+<span class="material-symbols-outlined text-on-primary" data-icon="trending_up">trending_up</span>
+</div>
+<h3 class="font-title-md text-title-md mb-sm">Insight Harga</h3>
+<p class="text-surface-variant font-body-md">Harga rata-rata kompetitor di area Anda untuk layanan Cuci Setrika adalah <strong>Rp 9.500/kg</strong>.</p>
+</div>
+<div class="mt-xl">
+<div class="p-md bg-white/10 backdrop-blur-md rounded-lg border border-white/10">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-label-sm text-label-sm">Penyesuaian Pasar</span>
+<span class="text-secondary-fixed font-bold">+5%</span>
+</div>
+<div class="w-full bg-white/20 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[85%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Simple Table List Layout for other services -->
+<div class="col-span-12 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden mt-lg shadow-sm">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-title-md text-title-md">Detail Item Satuan</h3>
+<div class="flex gap-md items-center">
+<button class="p-xs hover:bg-surface-container-high rounded-full transition-colors"><span class="material-symbols-outlined text-on-surface-variant" data-icon="filter_list">filter_list</span></button>
+<button class="p-xs hover:bg-surface-container-high rounded-full transition-colors"><span class="material-symbols-outlined text-on-surface-variant" data-icon="sort">sort</span></button>
+</div>
+</div>
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-bright border-b border-outline-variant">
+<tr>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Nama Item</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Kategori</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Harga Reguler</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Harga Express</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-center">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md font-body-md">Kemeja / Blouse</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">Atasan</td>
+<td class="px-lg py-md font-bold text-right">Rp 15.000</td>
+<td class="px-lg py-md font-bold text-right text-primary">Rp 25.000</td>
+<td class="px-lg py-md text-center">
+<button class="p-xs hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-xs hover:text-error transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md font-body-md">Jas / Blazer</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">Outerwear</td>
+<td class="px-lg py-md font-bold text-right">Rp 45.000</td>
+<td class="px-lg py-md font-bold text-right text-primary">Rp 65.000</td>
+<td class="px-lg py-md text-center">
+<button class="p-xs hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-xs hover:text-error transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md font-body-md">Bedcover (King Size)</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">Bedding</td>
+<td class="px-lg py-md font-bold text-right">Rp 55.000</td>
+<td class="px-lg py-md font-bold text-right text-primary">Rp 80.000</td>
+<td class="px-lg py-md text-center">
+<button class="p-xs hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-xs hover:text-error transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-lg bg-surface-bright flex justify-center">
+<button class="flex items-center gap-sm font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors">
+                            Lihat Semua 42 Item Satuan <span class="material-symbols-outlined" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Empty State / Footer Banner -->
+<div class="mt-xl p-xl bg-primary-fixed/10 border-2 border-dashed border-primary/20 rounded-2xl flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm mb-md">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="history">history</span>
+</div>
+<h4 class="font-title-md text-title-md">Riwayat Perubahan Harga</h4>
+<p class="text-on-surface-variant font-body-md max-w-md mx-auto mt-xs">Terakhir diupdate oleh <strong>Andi (Owner)</strong> pada 24 Okt 2023. Semua perubahan harga akan otomatis terupdate di sistem kasir dan aplikasi pelanggan.</p>
+<button class="mt-lg text-primary font-bold underline font-label-sm text-label-sm">Buka Log Aktivitas</button>
+</div>
+</div>
+</main>
+<!-- Floating Action Button Contextual (Hidden on Settings, but shown here as a main hub) -->
+<div class="fixed bottom-lg right-lg group">
+<div class="absolute bottom-full right-0 mb-md flex flex-col items-end gap-sm opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-300 translate-y-4 group-hover:translate-y-0">
+<button class="flex items-center gap-sm px-md py-sm bg-surface shadow-xl border border-outline-variant rounded-lg text-on-surface font-label-sm text-label-sm whitespace-nowrap hover:bg-surface-container-high transition-colors">
+                Update Harga Masal
+                <span class="material-symbols-outlined" data-icon="upload_file">upload_file</span>
+</button>
+<button class="flex items-center gap-sm px-md py-sm bg-surface shadow-xl border border-outline-variant rounded-lg text-on-surface font-label-sm text-label-sm whitespace-nowrap hover:bg-surface-container-high transition-colors">
+                Kategori Baru
+                <span class="material-symbols-outlined" data-icon="category">category</span>
+</button>
+</div>
+<button class="w-14 h-14 bg-primary text-on-primary rounded-2xl shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</button>
+</div>
+<script>
+        function switchTab(tab) {
+            const tabs = ['kiloan', 'satuan', 'karpet'];
+            tabs.forEach(t => {
+                const el = document.getElementById('tab-' + t);
+                if (t === tab) {
+                    el.classList.add('bg-surface', 'shadow-sm', 'text-primary', 'font-bold');
+                    el.classList.remove('text-on-surface-variant');
+                } else {
+                    el.classList.remove('bg-surface', 'shadow-sm', 'text-primary', 'font-bold');
+                    el.classList.add('text-on-surface-variant');
+                }
+            });
+            
+            // Micro-interaction: visual feedback for switching
+            const grid = document.getElementById('price-grid-container');
+            grid.style.opacity = '0';
+            grid.style.transform = 'translateY(10px)';
+            
+            setTimeout(() => {
+                grid.style.opacity = '1';
+                grid.style.transform = 'translateY(0px)';
+                grid.style.transition = 'all 0.4s ease';
+            }, 100);
+        }
+    </script>
+
+</div>
+<div id="page-6" class="page-content hidden">
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom Scrollbar for a cleaner look */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e1e3e4; border-radius: 10px; }
+    </style>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-tertiary": "#ffffff", "inverse-primary": "#afc8f2", "surface-bright": "#faf9fc", "primary-fixed": "#d5e3ff", "on-tertiary-fixed": "#301400", "surface-variant": "#e3e2e5", "primary-fixed-dim": "#afc8f2", "surface-container-high": "#e9e7eb", "on-primary": "#ffffff", "on-error": "#ffffff", "on-secondary-fixed": "#131c2a", "surface-container-highest": "#e3e2e5", "on-tertiary-container": "#b68059", outline: "#74777f", primary: "#001026", "on-error-container": "#93000a", "primary-container": "#072547", "on-primary-fixed": "#001c3b", "on-secondary-fixed-variant": "#3e4756", "tertiary-container": "#3d1c00", "on-surface": "#1a1c1e", "tertiary-fixed-dim": "#f7ba8e", "on-secondary": "#ffffff", "surface-dim": "#dbd9dd", "on-tertiary-fixed-variant": "#673d1b", "secondary-fixed": "#dae3f6", "on-background": "#1a1c1e", surface: "#faf9fc", "inverse-on-surface": "#f2f0f4", "tertiary-fixed": "#ffdcc5", "on-secondary-container": "#5a6373", background: "#faf9fc", "on-primary-fixed-variant": "#2f476b", error: "#ba1a1a", "surface-container-low": "#f4f3f6", "surface-tint": "#475f84", "secondary-container": "#d7e0f3", secondary: "#565f6f", "on-surface-variant": "#43474e", "secondary-fixed-dim": "#bec7d9", "outline-variant": "#c4c6cf", "inverse-surface": "#2f3033", "error-container": "#ffdad6", "on-primary-container": "#758db5", "surface-container-lowest": "#ffffff", tertiary: "#1e0a00", "surface-container": "#efedf1"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {lg: "24px", base: "8px", sm: "8px", xl: "40px", md: "16px", xs: "4px", "container-max": "1280px", gutter: "20px"}, fontFamily: {"headline-lg": ["Inter"], "label-sm": ["Inter"], "body-md": ["Inter"], "title-md": ["Inter"], "headline-lg-mobile": ["Inter"], "display-lg": ["Inter"], "body-lg": ["Inter"], headline: ["Inter"], display: ["Inter"], body: ["Inter"], label: ["Inter"]}, fontSize: {"headline-lg": ["32px", {lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600"}], "label-sm": ["12px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500"}], "body-md": ["14px", {lineHeight: "20px", fontWeight: "400"}], "title-md": ["20px", {lineHeight: "28px", fontWeight: "600"}], "headline-lg-mobile": ["24px", {lineHeight: "32px", fontWeight: "600"}], "display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700"}], "body-lg": ["16px", {lineHeight: "24px", fontWeight: "400"}]}}}};</script>
+
+<!-- SideNavBar Shell -->
+<aside class="h-full w-64 fixed left-0 top-0 flex flex-col p-md bg-surface border-r border-outline-variant z-50">
+<div class="mb-xl px-sm">
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary">SUPER BERSIH</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Professional Partner</p>
+</div>
+<nav class="flex-1 space-y-base">
+<!-- Dashboard Tab -->
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<!-- Kelola Pesanan Tab -->
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-sm text-label-sm">Kelola Pesanan</span>
+</a>
+<!-- Daftar Harga Tab (Active) -->
+<a class="flex items-center gap-md p-md bg-primary-container text-on-primary-container font-bold rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-sm text-label-sm">Daftar Harga</span>
+</a>
+<!-- Pengaturan Tab -->
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-sm text-label-sm">Pengaturan</span>
+</a>
+</nav>
+<div class="mt-auto p-md bg-surface-container-low rounded-xl flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed font-bold">AS</div>
+<div class="overflow-hidden">
+<p class="font-label-sm text-label-sm font-bold truncate">Admin SUPER BERSIH</p>
+<p class="text-[10px] text-on-surface-variant">Administrator</p>
+</div>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 left-64 h-16 flex justify-between items-center px-lg bg-surface border-b border-outline-variant shadow-sm z-40">
+<div class="flex items-center gap-md bg-surface-container-low px-md py-xs rounded-full border border-outline-variant w-96">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-full placeholder:text-on-surface-variant" placeholder="Cari layanan atau harga..." type="text"/>
+</div>
+<div class="flex items-center gap-lg">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="help_outline">help_outline</button>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<button class="flex items-center gap-sm px-md py-xs bg-primary text-on-primary rounded-lg font-label-sm text-label-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                Tambah Layanan
+            </button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 min-h-screen">
+<div class="p-lg max-w-container-max mx-auto">
+<!-- Hero Header -->
+<div class="mb-xl flex justify-between items-end">
+<div>
+<nav class="flex items-center gap-xs text-on-surface-variant font-label-sm text-label-sm mb-xs">
+<span>Manajemen</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-primary font-bold">Daftar Harga</span>
+</nav>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Daftar Harga Layanan</h2>
+<p class="text-on-surface-variant font-body-md mt-xs">Kelola tarif layanan cuci kiloan, satuan, dan paket express Anda.</p>
+</div>
+<div class="flex gap-md">
+<button class="flex items-center gap-sm px-md py-base border border-outline-variant bg-surface text-on-surface rounded-lg font-label-sm text-label-sm hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+                        Ekspor PDF
+                    </button>
+</div>
+</div>
+<!-- Categories Tabs -->
+<div class="flex gap-md mb-lg p-xs bg-surface-container-high rounded-xl w-fit">
+<button class="px-xl py-md rounded-lg font-label-sm text-label-sm transition-all duration-200 bg-surface shadow-sm text-primary font-bold" id="tab-kiloan" onclick="switchTab('kiloan')">Kiloan</button>
+<button class="px-xl py-md rounded-lg font-label-sm text-label-sm transition-all duration-200 text-on-surface-variant hover:text-on-surface" id="tab-satuan" onclick="switchTab('satuan')">Satuan</button>
+<button class="px-xl py-md rounded-lg font-label-sm text-label-sm transition-all duration-200 text-on-surface-variant hover:text-on-surface" id="tab-karpet" onclick="switchTab('karpet')">Karpet</button>
+</div>
+<!-- Bento Pricing Grid -->
+<div class="grid grid-cols-12 gap-lg" id="price-grid-container">
+<!-- Pricing Card: Paket Reguler -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+<div>
+<span class="px-sm py-xs bg-secondary-container text-on-secondary-container rounded-full text-[10px] font-bold uppercase tracking-wider">Paling Laris</span>
+<h3 class="font-title-md text-title-md mt-sm">Paket Reguler</h3>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="schedule" data-weight="fill">schedule</span>
+</div>
+<div class="p-lg">
+<p class="text-on-surface-variant font-body-md mb-lg">Layanan cuci lipat standard dengan waktu pengerjaan 2-3 hari kerja.</p>
+<div class="space-y-md">
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Cuci Lipat (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 7.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Cuci Setrika (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 10.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Setrika Saja (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 6.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+</div>
+</div>
+<div class="px-lg py-md bg-surface-container-low border-t border-outline-variant flex justify-end">
+<button class="text-primary font-label-sm text-label-sm font-bold flex items-center gap-xs hover:underline">
+                            Lihat Detail <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Pricing Card: Paket Express -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border-l-4 border-l-primary">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center bg-primary-fixed/20">
+<div>
+<span class="px-sm py-xs bg-primary-container text-on-primary-container rounded-full text-[10px] font-bold uppercase tracking-wider">Premium</span>
+<h3 class="font-title-md text-title-md mt-sm">Paket Express</h3>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="bolt" data-weight="fill">bolt</span>
+</div>
+<div class="p-lg">
+<p class="text-on-surface-variant font-body-md mb-lg">Waktu pengerjaan super cepat, selesai dalam 6-12 jam (Sameday).</p>
+<div class="space-y-md">
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Cuci Lipat (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 12.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Cuci Setrika (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 18.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+<div class="flex justify-between items-center group">
+<span class="text-on-surface font-body-md">Setrika Saja (kg)</span>
+<div class="flex items-center gap-sm">
+<span class="font-bold text-primary font-title-md">Rp 10.000</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-all" data-icon="edit">edit</button>
+</div>
+</div>
+</div>
+</div>
+<div class="px-lg py-md bg-surface-container-low border-t border-outline-variant flex justify-end">
+<button class="text-primary font-label-sm text-label-sm font-bold flex items-center gap-xs hover:underline">
+                            Lihat Detail <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Bento Visual Insight Card -->
+<div class="col-span-12 lg:col-span-4 bg-inverse-surface text-inverse-on-surface rounded-xl p-lg flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-48 h-48 bg-primary/20 rounded-full blur-3xl -mr-24 -mt-24 transition-transform duration-500 group-hover:scale-110"></div>
+<div>
+<div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-lg">
+<span class="material-symbols-outlined text-on-primary" data-icon="trending_up">trending_up</span>
+</div>
+<h3 class="font-title-md text-title-md mb-sm">Insight Harga</h3>
+<p class="text-surface-variant font-body-md">Harga rata-rata kompetitor di area Anda untuk layanan Cuci Setrika adalah <strong>Rp 9.500/kg</strong>.</p>
+</div>
+<div class="mt-xl">
+<div class="p-md bg-white/10 backdrop-blur-md rounded-lg border border-white/10">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-label-sm text-label-sm">Penyesuaian Pasar</span>
+<span class="text-secondary-fixed font-bold">+5%</span>
+</div>
+<div class="w-full bg-white/20 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[85%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Simple Table List Layout for other services -->
+<div class="col-span-12 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden mt-lg shadow-sm">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-title-md text-title-md">Detail Item Satuan</h3>
+<div class="flex gap-md items-center">
+<button class="p-xs hover:bg-surface-container-high rounded-full transition-colors"><span class="material-symbols-outlined text-on-surface-variant" data-icon="filter_list">filter_list</span></button>
+<button class="p-xs hover:bg-surface-container-high rounded-full transition-colors"><span class="material-symbols-outlined text-on-surface-variant" data-icon="sort">sort</span></button>
+</div>
+</div>
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-bright border-b border-outline-variant">
+<tr>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Nama Item</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Kategori</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Harga Reguler</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Harga Express</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-center">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md font-body-md">Kemeja / Blouse</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">Atasan</td>
+<td class="px-lg py-md font-bold text-right">Rp 15.000</td>
+<td class="px-lg py-md font-bold text-right text-primary">Rp 25.000</td>
+<td class="px-lg py-md text-center">
+<button class="p-xs hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-xs hover:text-error transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md font-body-md">Jas / Blazer</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">Outerwear</td>
+<td class="px-lg py-md font-bold text-right">Rp 45.000</td>
+<td class="px-lg py-md font-bold text-right text-primary">Rp 65.000</td>
+<td class="px-lg py-md text-center">
+<button class="p-xs hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-xs hover:text-error transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md font-body-md">Bedcover (King Size)</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">Bedding</td>
+<td class="px-lg py-md font-bold text-right">Rp 55.000</td>
+<td class="px-lg py-md font-bold text-right text-primary">Rp 80.000</td>
+<td class="px-lg py-md text-center">
+<button class="p-xs hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-xs hover:text-error transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-lg bg-surface-bright flex justify-center">
+<button class="flex items-center gap-sm font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors">
+                            Lihat Semua 42 Item Satuan <span class="material-symbols-outlined" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Empty State / Footer Banner -->
+<div class="mt-xl p-xl bg-primary-fixed/10 border-2 border-dashed border-primary/20 rounded-2xl flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm mb-md">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="history">history</span>
+</div>
+<h4 class="font-title-md text-title-md">Riwayat Perubahan Harga</h4>
+<p class="text-on-surface-variant font-body-md max-w-md mx-auto mt-xs">Terakhir diupdate oleh <strong>Andi (Owner)</strong> pada 24 Okt 2023. Semua perubahan harga akan otomatis terupdate di sistem kasir dan aplikasi pelanggan.</p>
+<button class="mt-lg text-primary font-bold underline font-label-sm text-label-sm">Buka Log Aktivitas</button>
+</div>
+</div>
+</main>
+<!-- Floating Action Button Contextual (Hidden on Settings, but shown here as a main hub) -->
+<div class="fixed bottom-lg right-lg group">
+<div class="absolute bottom-full right-0 mb-md flex flex-col items-end gap-sm opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-300 translate-y-4 group-hover:translate-y-0">
+<button class="flex items-center gap-sm px-md py-sm bg-surface shadow-xl border border-outline-variant rounded-lg text-on-surface font-label-sm text-label-sm whitespace-nowrap hover:bg-surface-container-high transition-colors">
+                Update Harga Masal
+                <span class="material-symbols-outlined" data-icon="upload_file">upload_file</span>
+</button>
+<button class="flex items-center gap-sm px-md py-sm bg-surface shadow-xl border border-outline-variant rounded-lg text-on-surface font-label-sm text-label-sm whitespace-nowrap hover:bg-surface-container-high transition-colors">
+                Kategori Baru
+                <span class="material-symbols-outlined" data-icon="category">category</span>
+</button>
+</div>
+<button class="w-14 h-14 bg-primary text-on-primary rounded-2xl shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</button>
+</div>
+<script>
+        function switchTab(tab) {
+            const tabs = ['kiloan', 'satuan', 'karpet'];
+            tabs.forEach(t => {
+                const el = document.getElementById('tab-' + t);
+                if (t === tab) {
+                    el.classList.add('bg-surface', 'shadow-sm', 'text-primary', 'font-bold');
+                    el.classList.remove('text-on-surface-variant');
+                } else {
+                    el.classList.remove('bg-surface', 'shadow-sm', 'text-primary', 'font-bold');
+                    el.classList.add('text-on-surface-variant');
+                }
+            });
+            
+            // Micro-interaction: visual feedback for switching
+            const grid = document.getElementById('price-grid-container');
+            grid.style.opacity = '0';
+            grid.style.transform = 'translateY(10px)';
+            
+            setTimeout(() => {
+                grid.style.opacity = '1';
+                grid.style.transform = 'translateY(0px)';
+                grid.style.transition = 'all 0.4s ease';
+            }, 100);
+        }
+    </script>
+
+</div>
+</div>
+<script>
+function showPage(idx) {
+    document.querySelectorAll('.page-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('page-' + idx).classList.add('active');
+    document.getElementById('nav-btn-' + idx).classList.add('active');
+    window.scrollTo(0, 0);
+}
+// Show first page on load
+showPage(0);
+</script>
+</body>
+</html>
